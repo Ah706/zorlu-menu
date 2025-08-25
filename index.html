@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مطعم زورلو — القائمة</title>
+  <meta name="description" content="قائمة مطعم زورلو — طرابلس، ليبيا" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.08); --transition:.2s ease;
+      --bg:#f7fafc; --surface:#ffffff; --text:#0f1629; --muted:#6b7280;
+      --primary:#16a34a; --primary-contrast:#fff; --border:#e5e7eb;
+      --chip:#f1f5f9; --chip-text:#0f1629;
+    }
+    html[data-theme="dark"]{
+      --bg:#0b1220; --surface:#0f172a; --text:#f8fafc; --muted:#9aa4b2;
+      --primary:#22c55e; --primary-contrast:#0b1220; --border:#1f2937; --chip:#0b1a2d; --chip-text:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Kufi Arabic',sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    header{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--surface) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:42px;height:42px;border-radius:10px;object-fit:contain;background:#fff}
+    .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 12px;border-radius:999px;cursor:pointer;transition:transform var(--transition),background var(--transition)}
+    .btn:hover{transform:translateY(-1px)}
+    .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:14px}
+    .btn.primary{background:var(--primary);color:var(--primary-contrast);border-color:color-mix(in oklab,var(--primary) 70%,var(--border))}
+
+    .hero{padding:26px 0}
+    .hero-card{background:radial-gradient(900px 400px at 80% -40%,color-mix(in oklab,var(--primary) 18%,transparent),transparent),var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center}
+    .hero h1{margin:0 0 6px;font-size:clamp(26px,3.2vw,40px)}
+    .hero p{margin:0 0 12px;color:var(--muted)}
+    .hero-visual{aspect-ratio:1/1;border:1px dashed var(--border);border-radius:18px;overflow:hidden}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 0}
+    .search{flex:1 1 300px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow)}
+    .search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:var(--chip);color:var(--chip-text);border:1px solid var(--border);border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:700}
+    .chip.active{background:var(--primary);color:var(--primary-contrast);border-color:transparent}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .card{grid-column:span 6;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex}
+    .thumb{width:34%;min-height:120px;display:grid;place-items:center;background:#eee}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .content{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+    .title{margin:0;font-size:18px;font-weight:900}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{font-weight:900}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:30px 0}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+
+    footer{margin:28px 0 60px;color:var(--muted);text-align:center}
+    @media (max-width:900px){.hero-card{grid-template-columns:1fr}.thumb{width:36%}}
+    @media (max-width:720px){.card{grid-column:span 12}.thumb{width:32%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <!-- ضع مسار الشعار الحقيقي بدلاً من logo.jpg -->
+        <img src="logo.jpg" alt="شعار زورلو">
+        <div>
+          <div style="font-weight:900;line-height:1">مطعم زورلو</div>
+          <small style="color:var(--muted)">قائمة طعام — طرابلس</small>
+        </div>
+      </div>
+      <nav class="nav-actions" style="display:flex;align-items:center;gap:8px">
+        <a class="btn icon-btn" href="https://www.tiktok.com/@zorlu__1?_t=ZM-8zBAesvSfA6&_r=1" target="_blank" rel="noopener" aria-label="تيك توك">🎵</a>
+        <a class="btn icon-btn" href="https://www.facebook.com/share/1CUHDSzSD5/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="فيسبوك">🔵</a>
+        <a class="btn" href="https://wa.me/218920656500" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>
+        <a class="btn" href="tel:0920656500" aria-label="اتصال">اتصال: 092 065 6500</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>أهلاً بيك في زورلو ✨</h1>
+          <p>مشويات طازجة، برغر، وجبات فردية وعائلية. اطلب بالتلفون أو واتساب ومرّ علينا في طريق سوق الجمعة 11 يونيو.</p>
+          <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#menu" class="btn primary">شوف القائمة</a>
+            <a href="https://maps.google.com/?q=Tripoli%2C%20Libya%20Sooq%20Aljumaa%2011%20June" class="btn" target="_blank" rel="noopener">افتح الخريطة</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <!-- خريطة مدمجة داخل الصفحة -->
+          <iframe src="https://www.google.com/maps?q=Tripoli%2C%20Libya%20Sooq%20Aljumaa%2011%20June&output=embed"
+                  width="100%" height="100%" style="border:0" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- معرض الصور (بدّل مسارات الصور) -->
+    <section>
+      <h2 style="margin:20px 0">📸 صور من مطبخنا</h2>
+      <div class="gallery">
+        <img src="rotisserie.jpg" alt="دجاج مشوي على الشواية">
+        <img src="platter.jpg" alt="صينية مشاوي كبيرة">
+        <img src="sandwich.jpg" alt="سندويتش طازج">
+        <img src="single-meal.jpg" alt="وجبة فردية">
+        <img src="kebab-meal.jpg" alt="وجبة كباب">
+      </div>
+    </section>
+
+    <!-- أدوات البحث والفئات -->
+    <section class="controls">
+      <div class="search" role="search">
+        <span>🔎</span>
+        <input id="search" type="search" placeholder="ابحث عن طبق (مثال: كباب، شيش، عائلي)">
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="الفئات">
+        <button class="chip active" data-category="all" role="tab" aria-selected="true">الكل</button>
+        <button class="chip" data-category="sandwich" role="tab">سندويتشات مشاوي</button>
+        <button class="chip" data-category="burger" role="tab">برغر & اسكالوب</button>
+        <button class="chip" data-category="single" role="tab">وجبات فردية</button>
+        <button class="chip" data-category="family" role="tab">وجبات عائلية</button>
+        <button class="chip" data-category="sides" role="tab">إضافات</button>
+        <button class="chip" data-category="drinks" role="tab">مشروبات</button>
+      </div>
+    </section>
+
+    <!-- شبكة المنيو -->
+    <section id="menu" aria-live="polite" class="grid"></section>
+
+    <footer>
+      <div style="margin-bottom:8px;font-weight:700">للاستفسار والحجوزات: <a href="tel:0920656500">092 065 6500</a> · <a href="https://wa.me/218920656500" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/share/1CUHDSzSD5/?mibextid=wwXIfr" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://www.tiktok.com/@zorlu__1?_t=ZM-8zBAesvSfA6&_r=1" target="_blank" rel="noopener">تيك توك</a></div>
+      <div style="margin-bottom:6px">العنوان: طريق سوق الجمعة 11 يونيو، طرابلس، ليبيا</div>
+      <div style="margin-bottom:6px"><strong>✅ نقبل الدفع بالبطاقة المصرفية</strong></div>
+      <small style="color:var(--muted)">© زورلو — عرض قائمة فقط.</small>
+    </footer>
+  </main>
+
+  <script>
+    // —— البيانات (مرتبة حسب ما أرسلت) ——
+    const MENU = [
+      // 🥙 سندويتشات مشاوي
+      { id: 1, name: 'شيش طاووق', category: 'sandwich', price: 8.00, img: 'sandwich.jpg' },
+      { id: 2, name: 'شيش طاووق دبل', category: 'sandwich', price: 14.00, img: 'sandwich.jpg' },
+      { id: 3, name: 'شيش لحم خروف عادي', category: 'sandwich', price: 13.00, img: 'kebab-meal.jpg' },
+      { id: 4, name: 'شيش لحم خروف دبل', category: 'sandwich', price: 19.00, img: 'kebab-meal.jpg' },
+      { id: 5, name: 'كباب لحم عادي', category: 'sandwich', price: 8.00, img: 'kebab-meal.jpg' },
+      { id: 6, name: 'كباب لحم دبل', category: 'sandwich', price: 14.00, img: 'kebab-meal.jpg' },
+      { id: 7, name: 'كباب دجاج عادي', category: 'sandwich', price: 7.00, img: 'single-meal.jpg' },
+      { id: 8, name: 'كباب دجاج دبل', category: 'sandwich', price: 12.00, img: 'single-meal.jpg' },
+      { id: 9, name: 'كبدة مشوية عادية', category: 'sandwich', price: 13.00, img: 'single-meal.jpg' },
+      { id:10, name: 'كبدة مشوية دبل', category: 'sandwich', price: 21.00, img: 'single-meal.jpg' },
+      { id:11, name: 'شيش زورلو صحن', category: 'sandwich', price: 13.00, img: 'platter.jpg' },
+      { id:12, name: 'كباب زورلو صحن', category: 'sandwich', price: 13.00, img: 'platter.jpg' },
+
+      // 🍔 برغر & اسكالوب
+      { id:13, name: 'برغر لحم', category: 'burger', price: 6.00, img: 'sandwich.jpg' },
+      { id:14, name: 'برغر لحم دبل', category: 'burger', price: 10.00, img: 'sandwich.jpg' },
+      { id:15, name: 'اسكالوب عادي', category: 'burger', price: 11.00, img: 'single-meal.jpg' },
+      { id:16, name: 'اسكالوب مشوي', category: 'burger', price: 14.00, img: 'single-meal.jpg' },
+
+      // 🥤 مشروبات
+      { id:17, name: 'ماء', category: 'drinks', price: 1.00, img: 'drink.jpg' },
+      { id:18, name: 'عصير', category: 'drinks', price: 4.00, img: 'drink.jpg' },
+      { id:19, name: 'مشروب غازي', category: 'drinks', price: 3.00, img: 'drink.jpg' },
+
+      // 🍽️ وجبات فردية
+      { id:20, name: 'وجبة دجاجة مشوية على الفحم (دجاجة كاملة + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 46.00, img: 'rotisserie.jpg' },
+      { id:21, name: 'وجبة نصف دجاجة مشوية على الفحم (نصف دجاجة + أرز + بطاط + سلطة + صوص)', category: 'single', price: 23.00, img: 'single-meal.jpg' },
+      { id:22, name: 'وجبة جناوح صغيرة (2 أسياخ جناوح + أرز + بطاط + سلطة + صوص)', category: 'single', price: 22.00, img: 'single-meal.jpg' },
+      { id:23, name: 'وجبة شرائح زورلو (شريحتين دجاج + أرز + سلطة + صوص)', category: 'single', price: 16.00, img: 'single-meal.jpg' },
+      { id:24, name: 'وجبة كبدة مشوية (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 45.00, img: 'single-meal.jpg' },
+      { id:25, name: 'وجبة كباب لحم (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 30.00, img: 'kebab-meal.jpg' },
+      { id:26, name: 'وجبة كباب دجاج (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 26.00, img: 'single-meal.jpg' },
+      { id:27, name: 'وجبة شيش طاووق دجاج (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 30.00, img: 'single-meal.jpg' },
+      { id:28, name: 'وجبة شيش طاووق لحم (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'single', price: 45.00, img: 'kebab-meal.jpg' },
+      { id:29, name: 'وجبة نصف دجاجة محمّرة (أرز + بطاطا + سلطة + صوص)', category: 'single', price: 23.00, img: 'single-meal.jpg' },
+
+      // 👨‍👩‍👧‍👦 وجبات عائلية
+      { id:30, name: 'وجبة دجاجة كبيرة (5 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 50.00, img: 'platter.jpg' },
+      { id:31, name: 'وجبة 3 أسياخ مشكل (3 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 30.00, img: 'platter.jpg' },
+      { id:32, name: 'وجبة 4 أسياخ مشكل (6 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 40.00, img: 'platter.jpg' },
+      { id:33, name: 'وجبة مشكل متوسطة (6 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 50.00, img: 'platter.jpg' },
+      { id:34, name: 'وجبة مشكل كبيرة (7 أسياخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 70.00, img: 'platter.jpg' },
+      { id:35, name: 'وجبة نصف كيلو مشكل (7 أسياخ + نصف دجاجة + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 95.00, img: 'platter.jpg' },
+      { id:36, name: 'وجبة كيلو مشكل (12 سيخ + أرز + بطاطا + سلطة + صوص)', category: 'family', price: 175.00, img: 'platter.jpg' },
+      { id:37, name: 'وجبة دجاجة محمرة (أرز + بطاط + سلطة + صوص)', category: 'family', price: 46.00, img: 'rotisserie.jpg' },
+      { id:38, name: 'سفرة العائلة (بورديم)', category: 'family', price: 240.00, img: 'platter.jpg' },
+      { id:39, name: 'ربع دجاجة (أرز + صوص + بطاطا + سلطة)', category: 'family', price: 18.00, img: 'single-meal.jpg' },
+      { id:40, name: 'نصف دجاجة (أرز + صوص + بطاطا + سلطة)', category: 'family', price: 23.00, img: 'single-meal.jpg' },
+
+      // ➕ إضافات
+      { id:41, name: 'صحن صغير', category: 'sides', price: 7.00, img: 'sides.jpg' },
+      { id:42, name: 'صحن بطاطا', category: 'sides', price: 7.00, img: 'sides.jpg' },
+      { id:43, name: 'صحن سلطة', category: 'sides', price: 12.00, img: 'sides.jpg' },
+      { id:44, name: 'إضافة جبنة شرائح', category: 'sides', price: 1.00, img: 'sides.jpg' },
+      { id:45, name: 'إضافة صوص', category: 'sides', price: 3.00, img: 'sides.jpg' },
+    ];
+
+    const grid = document.querySelector('.grid');
+    const search = document.getElementById('search');
+    const chipEls = document.querySelectorAll('.chip');
+    let currentCategory = 'all';
+
+    const fmt = n => n.toFixed(2) + ' د.ل';
+
+    function labelCategory(cat){
+      switch(cat){
+        case 'sandwich': return 'سندويتشات مشاوي';
+        case 'burger': return 'برغر & اسكالوب';
+        case 'single': return 'وجبات فردية';
+        case 'family': return 'وجبات عائلية';
+        case 'sides': return 'إضافات';
+        case 'drinks': return 'مشروبات';
+        default: return 'قائمة';
+      }
+    }
+
+    function render(){
+      const q = (search.value || '').trim().toLowerCase();
+      const items = MENU.filter(x => (currentCategory==='all' || x.category===currentCategory) && (!q || x.name.toLowerCase().includes(q)));
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          <div class="thumb">
+            <img src="${item.img || 'placeholder.jpg'}" alt="${item.name}">
+          </div>
+          <div class="content">
+            <div class="title">${item.name}</div>
+            <div class="meta">
+              <span class="chip">${labelCategory(item.category)}</span>
+              <strong class="price">${fmt(item.price)}</strong>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    chipEls.forEach(ch => ch.addEventListener('click', () => {
+      chipEls.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      ch.classList.add('active'); ch.setAttribute('aria-selected','true');
+      currentCategory = ch.dataset.category;
+      render();
+    }));
+
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
